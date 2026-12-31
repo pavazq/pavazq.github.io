@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://pavazq.github.io/sitemap.xml
+Sitemap: https://herabuilder.com.br/sitemap.xml
