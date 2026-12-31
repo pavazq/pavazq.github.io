@@ -12,7 +12,7 @@
        o site detecta e recarrega a versão nova sozinho. Recarrega no MÁXIMO 1x por sessão. -->
   <script>
   (function(){
-    var BUILD = 'v-20261231-1117';
+    var BUILD = 'v-20261231-1233';
     try { if (sessionStorage.getItem('pv-rl')) return; } catch(e){}
     fetch('version.txt?_=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.text() : ''; })
@@ -148,6 +148,7 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
 @media (min-width:600px) and (max-width:860px){.obra{grid-template-columns:1fr 290px}.obra:nth-child(even){grid-template-columns:290px 1fr}.obra .fone,.obra:nth-child(even) .fone{margin-top:-110px}}
 @media (min-width:600px) and (max-width:860px) and (max-aspect-ratio:1/1){.filme img,.filme video{object-position:50% 36%}}
 @media (max-width:860px) and (min-aspect-ratio:1/1){.filme img,.filme video{object-position:22% 30%}h1 em{display:inline}}
+@media (max-width:359px){.acoes{gap:18px;white-space:nowrap}.acoes a{font-size:15.5px}.acoes a:first-child{padding-inline:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}h1 span i,.sobe,.pisca{transform:none!important}.sub,.acoes,.sobe{opacity:1!important}}
 
 </style>
@@ -169,7 +170,8 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
     </div>
     <div class="pe">
       <h1><span><i>Sites e sistemas</i></span> <span><i>pra sua marca <em>florescer.</em></i></span></h1>
-      <p class="sub"><span>Pra escola, salão, loja ou consultório que já tem valor.</span> <span>Eu só mostro isso pro mundo.</span></p>
+      <!-- fonte: ideias e palavras da Paloma na home antiga ("o seu negócio já tem valor, e o meu trabalho é fazer isso aparecer"; "eu cuido de cada detalhe do início ao fim"). Sem lista de ramos, a pedido dela em 31/12/2026 -->
+      <p class="sub"><span>O que o seu negócio tem de melhor, eu faço aparecer.</span> <span>E cuido de cada detalhe, do começo ao fim.</span></p>
       <p class="acoes"><a class="bt" href="#contato">Fale comigo</a><a class="mais" href="#projetos">Ver os projetos</a></p>
     </div>
   </section>
