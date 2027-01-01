@@ -12,7 +12,7 @@
        o site detecta e recarrega a versão nova sozinho. Recarrega no MÁXIMO 1x por sessão. -->
   <script>
   (function(){
-    var BUILD = 'v-20261231-2116';
+    var BUILD = 'v-20270101-0620';
     try { if (sessionStorage.getItem('pv-rl')) return; } catch(e){}
     fetch('version.txt?_=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.text() : ''; })
@@ -221,8 +221,8 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
 
     <section class="duvidas" id="duvidas">
       <h2 class="sobe">Perguntas<br/>frequentes.</h2>
-      <!-- fonte: prazos, preço por projeto e manutenção vêm das perguntas que ela já tinha publicado no site (ago/2026) -->
-      <div><details><summary>Quanto tempo leva?</summary><p>Uma página simples fica pronta em uns 3 dias. Um site completo leva de 1 a 2 semanas. Um sistema, a partir de 2 semanas. O prazo exato a gente combina antes de começar.</p></details><details><summary>Você entrega o site pronto ou só o design?</summary><p>Pronto e no ar. Eu cuido de tudo, do primeiro rascunho até o site funcionando. Se você já tem um design, sigo a partir dele.</p></details><details><summary>Como você cobra?</summary><p>Por projeto fechado. Você sabe quanto vai pagar antes de começar.</p></details><details><summary>Você faz manutenção?</summary><p>Faço. Pode ser um pacote mensal ou por demanda, a gente combina.</p></details></div>
+      <!-- fonte: preço por projeto e manutenção vêm das perguntas que ela já tinha publicado no site (ago/2026). Prazo: pedido dela em 01/01/2027, "depende do projeto, a combinar" -->
+      <div><details><summary>Quanto tempo leva?</summary><p>Depende do projeto. A gente combina o prazo antes de começar.</p></details><details><summary>Você entrega o site pronto ou só o design?</summary><p>Pronto e no ar. Eu cuido de tudo, do primeiro rascunho até o site funcionando. Se você já tem um design, sigo a partir dele.</p></details><details><summary>Como você cobra?</summary><p>Por projeto fechado. Você sabe quanto vai pagar antes de começar.</p></details><details><summary>Você faz manutenção?</summary><p>Faço. Pode ser um pacote mensal ou por demanda, a gente combina.</p></details></div>
     </section>
 
   <section class="contato" id="contato">
@@ -356,7 +356,7 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
   // ── o relevo ──
   const LABIO = 142, RAIO = 26, INI = 127, FUNDO = -12, g = q => Math.exp(-q * q);
   const H = x => x > LABIO ? FUNDO : 1.35 * g((x - 21) / 4.6) + 1.7 * g((x - 38) / 5) + 2.6 * (S(47, 58, x) - S(75, 87, x)) + (x > INI ? RAIO - Math.sqrt(RAIO * RAIO - (x - INI) ** 2) : 0);
-  const X0 = -40, X1 = 200, NT = 2048;
+  const X0 = -40, X1 = 200, NT = 2048, ALTO = Math.max(...Array.from({ length: 800 }, (_, i) => H(-40 + i / 800 * (INI + 39)))) + .05;
   const ETAPAS = [{ x: 30, y: 9.6, t: 'Conversa' }, { x: 66, y: 12.4, t: 'Proposta' }, { x: 95.5, y: 9.6, t: 'Criação' }, { x: 160, y: 16.9, t: 'No ar' }];
   const PN = 0, PAINEL = { x: 117, y: 9.5 };
   // posição e inclinação do skate em cada ponto; depois do lábio da rampa ele voa
@@ -367,7 +367,7 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
   const VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   const FS = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2DArray;out vec4 o;
-uniform vec2 R,J;uniform vec3 cp,cf,cu,cr,L;uniform float fv,sw,luzr;uniform sampler2DArray G,W,S;uniform sampler2D T;uniform vec4 gp[5],gb[5],bp,br,wd[4];uniform vec2 gt,pn;uniform vec3 foco;uniform float gm[5];
+uniform vec2 R,J;uniform vec4 N;uniform float mv;uniform vec3 cp,cf,cu,cr,L;uniform float fv,sw,luzr;uniform sampler2DArray G,W,S;uniform sampler2D T;uniform vec4 gp[5],gb[5],bp,br,wd[4];uniform vec2 gt,pn;uniform vec3 foco;uniform float gm[5];
 const float PN=${PN}.,D=1.15,ZW=9.,RC=4.6,ZF=4.3,LB=${LABIO}.;const vec3 PAPEL=vec3(.922,.896,.855),COB=vec3(.0058,.021,.88),ROSA=vec3(.888,.117,.332);
 vec4 ter(float x){if(x>LB)return vec4(${FUNDO.toFixed(1)},0.,1.,1.);return texture(T,vec2((x-(${X0.toFixed(1)}))/${(X1 - X0).toFixed(1)},.5));}
 const float LY=${H(LABIO).toFixed(4)};float corte(float v,float z){float f=z-ZF,u=z+ZW;if(f>0.)return min(u,v>0.?length(vec2(v,f)):f);return(u<RC&&v<RC)?RC-length(vec2(RC-u,RC-v)):min(u,v);}
@@ -378,7 +378,7 @@ float gs(vec2 p,int i){vec2 a=vec2(gb[i].x-.3,-.3),u=(p-a)/gt,c=clamp(u,.004,.99
 float gc(vec2 p,int i){vec2 a=vec2(gb[i].x-.3,-.3);vec2 Z=vec2(textureSize(G,0).xy);vec2 u=clamp((p-a)/gt,.004,.996)*Z-.5,k=floor(u),f=u-k;vec2 w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,h0=(k-1.+w1/g0+.5)/Z,h1=(k+1.+w3/g1+.5)/Z;float z=float(i);return g0.y*(g0.x*texture(G,vec3(h0.x,h0.y,z)).r+g1.x*texture(G,vec3(h1.x,h0.y,z)).r)+g1.y*(g0.x*texture(G,vec3(h0.x,h1.y,z)).r+g1.x*texture(G,vec3(h1.x,h1.y,z)).r);}
 vec3 loc(vec3 p,vec4 q){vec2 v=p.xy-q.xy;return vec3(v.x*q.z+v.y*q.w,-v.x*q.w+v.y*q.z,p.z);}vec3 dl(vec3 d,vec4 q){return vec3(d.x*q.z+d.y*q.w,-d.x*q.w+d.y*q.z,d.z);}vec3 vo(vec3 d,vec4 q){return vec3(d.x*q.z-d.y*q.w,d.x*q.w+d.y*q.z,d.z);}
 bool cx(vec3 r,vec3 d,vec3 a,vec3 b,out float n,out float f){vec3 m=1./d,l=(a-r)*m,h=(b-r)*m,i=min(l,h),x=max(l,h);n=max(max(i.x,i.y),max(i.z,0.));f=min(x.x,min(x.y,x.z));return f>n;}
-float letras(vec3 r,vec3 d,float mx,out int id){float best=mx;id=-1;for(int i=0;i<5;i++){vec3 a=loc(r,gp[i]),e=dl(d,gp[i]);float n,f;if(!cx(a,e,vec3(gb[i].x-.02,gb[i].z-.02,-D*.5-.01),vec3(gb[i].y+.02,gb[i].w+.02,D*.5+.01),n,f))continue;f=min(f,best);float t=n;for(int k=0;k<44;k++){float h=ex(gs(a.xy+e.xy*t,i),a.z+e.z*t,.075);if(h<.0022){best=t;id=i;break;}t+=max(h*.95,.0035);if(t>f)break;}}return id<0?-1.:best;}
+float letras(vec3 r,vec3 d,float mx,out int id){float best=mx;id=-1;for(int i=0;i<5;i++){vec3 a=loc(r,gp[i]),e=dl(d,gp[i]);float n,f;if(!cx(a,e,vec3(gb[i].x-.02,gb[i].z-.02,-D*.5-.01),vec3(gb[i].y+.02,gb[i].w+.02,D*.5+.01),n,f))continue;f=min(f,best);float t=n,h=9.;for(int k=0;k<60;k++){h=ex(gs(a.xy+e.xy*t,i),a.z+e.z*t,.075);if(h<.0035||t>f)break;t+=max(h*.97,.005);}if(t<=f&&h<.03){best=t;id=i;}}return id<0?-1.:best;}
 vec3 rol(vec3 p){return vec3(p.x,p.y*br.x+p.z*br.y,-p.y*br.y+p.z*br.x);}vec3 dr(vec3 p){return vec3(p.x,p.y*br.x-p.z*br.y,p.y*br.y+p.z*br.x);}
 float cur(float x){float k=max(abs(x)-4.9,0.);return k*k*.2;}
 // skate no próprio eixo: y=0 é o centro da prancha
@@ -395,16 +395,18 @@ vec3 site(vec2 u,float l,float z){return pow(textureLod(S,vec3(u,z),l).rgb,vec3(
 // o que a laca reflete: o chão, o céu do estúdio e, na frente, os sites dos clientes
 vec3 reflexo(vec3 r,vec3 d,float rug){if(d.z>.0){float t=(17.-r.z)/d.z;vec3 p=r+d*t;float x=p.x/21.+.5,c=floor(x);vec2 q=vec2((fract(x)-.5)*21./8.6,(p.y-bp.y+1.2)/5.4);vec2 a=smoothstep(vec2(1.),vec2(.97-rug),abs(q));if(a.x*a.y>0.){vec3 s=site(vec2(q.x,-q.y)*.5+.5,1.5+rug*9.,mod(c,6.));s=mix(vec3(dot(s,vec3(.3,.59,.11))),s,1.5);return mix(vec3(.3,.3,.36),max(s,0.)*2.5,a.x*a.y);}}
  vec3 e=mix(PAPEL*.4,vec3(.42,.46,.62),smoothstep(0.,.9,d.y));e+=vec3(9.,8.7,8.3)*smoothstep(.05+rug,.0,abs(d.y-.62)-.13)*smoothstep(.1+rug,0.,abs(d.x+.12)-.62);if(d.y<0.){vec3 a=loc(r,bp),b=dl(d,bp);float t=(.12-a.y)/b.y;vec3 q=a+b*t;if(t>0.&&abs(q.x)<6.4&&abs(q.z)<1.6&&br.x>.9)return vec3(.012,.011,.016);e=PAPEL*mix(.8,.5,smoothstep(-.1,-.9,d.y));}return e;}
-vec3 laca(vec3 p,vec3 n,vec3 d,vec3 cor,float ao,float sb){vec3 r=reflect(d,n);float c=max(dot(-d,n),0.),F=.05+.95*pow(1.-c,5.);float nl=max(dot(n,L),0.);vec3 k=cor*(vec3(.24,.25,.3)*(.6+.4*n.y)*ao+vec3(.56,.54,.5)*nl*sb);float ci=1.-smoothstep(.86,1.05,circ(p));k+=cor.b*vec3(.2,.0,.05)*ci*nl;vec3 h=normalize(L-d);float g=pow(max(dot(n,h),0.),900.)*26.*sb;return k+(mix(cor*.3,reflexo(p,r,.02),smoothstep(.55,1.,ao))+g)*min(F*1.35,1.);}
+vec3 laca(vec3 p,vec3 n,vec3 d,vec3 cor,float ao,float sb,float bo){vec3 r=reflect(d,n);float c=max(dot(-d,n),.34*mv),F=.05+.95*pow(1.-c,5.);float nl=max(dot(n,L),0.);vec3 k=cor*(vec3(.24,.25,.3)*(.6+.4*n.y)*ao+vec3(.56,.54,.5)*nl*sb);float ci=1.-smoothstep(.86,1.05,circ(p));k+=cor.b*vec3(.2,.0,.05)*ci*nl;vec3 h=normalize(L-d);float g=min(pow(max(dot(n,h),0.),900.)*26.,mix(26.,1.5,mv))*sb;return k+min((mix(cor*.3,reflexo(p,r,.02),smoothstep(.55,1.,ao))+g)*min(F*1.35,1.),vec3(mix(99.,.16,bo)));}
 vec3 cena(vec2 fc){vec2 u=((fc+J)*2.-R)/R.y*fv;vec3 d=normalize(cf+cr*u.x+cu*u.y),r=cp;float t=1e4,id=0.;int gi=-1,m=0;
  float t0=max(0.,(d.z<0.?(ZF+1.5-r.z)/d.z:0.)),n0,f0;bool perto=cx(r,d,vec3(bp.x-8.6,bp.y-8.,-3.4),vec3(bp.x+8.6,bp.y+10.,3.4),n0,f0);
  if(perto){float a=letras(r,d,t,gi);if(a>0.){t=a;m=1;}a=prancha(r,d,t,id);if(a>0.){t=a;m=2;}}
  float a=(-5.6-r.z)/d.z;vec2 q=vec2(0);if(a>0.&&a<t){q=(r+d*a).xy-pn;if(abs(q.x)<8.7&&abs(q.y)<5.5){t=a;m=3;}}
- a=mch(r,d,t0,min(t,190.));if(a>0.&&a<t){t=a;m=4;}
+ // acima do relevo só existe a parede do fundo: conta direta, sem procurar passo a passo
+ float tw=-1.;if(d.z<0.){tw=(-ZW-r.z)/d.z;vec3 A=r+d*t0,B=r+d*tw;float xa=min(A.x,B.x),xb=max(A.x,B.x),hm=xa>LB+.1?${FUNDO.toFixed(1)}:xb<${(INI - 1).toFixed(1)}?${ALTO.toFixed(2)}:LY;if(min(A.y,B.y)<hm+RC+.1)tw=-1.;}
+ a=tw>0.?tw-.002:mch(r,d,t0,min(t,190.));if(a>0.&&a<t){t=a;m=4;}
  vec3 p=r+d*t;float pe=t*2.*fv/R.y;
- if(m==1){vec3 l=loc(p,gp[gi]);vec2 e=vec2(.02,0.);float s=gc(l.xy,gi);vec2 g=vec2(gc(l.xy+e.xy,gi)-gc(l.xy-e.xy,gi),gc(l.xy+e.yx,gi)-gc(l.xy-e.yx,gi));g/=max(length(g),1e-5);const float rd=.075;vec2 q=vec2(s+rd,abs(l.z)-D*.5+rd),k=q.x>0.&&q.y>0.?q/max(length(q),1e-5):(q.x>q.y?vec2(1,0):vec2(0,1));vec3 n=vo(normalize(vec3(g*k.x,sign(l.z)*k.y)),gp[gi]);float ao=1.;if(k.x>.3){float v=gs(l.xy+g*.55,gi);ao=clamp(.35+1.25*v,.25,1.);}ao*=mix(.45,1.,smoothstep(-.1,1.,l.y));float sb=1.;if(dot(n,L)>0.)sb=k.x>.5?smoothstep(.0,.5,gs(l.xy+normalize(dl(L,gp[gi]).xy)*.5,gi)):1.;return laca(p,n,d,COB,ao,sb);}
+ if(m==1){vec3 l=loc(p,gp[gi]);vec2 e=vec2(.02,0.);float s=gc(l.xy,gi);vec2 g=vec2(gc(l.xy+e.xy,gi)-gc(l.xy-e.xy,gi),gc(l.xy+e.yx,gi)-gc(l.xy-e.yx,gi));g/=max(length(g),1e-5);const float rd=.075;vec2 q=vec2(s+rd,abs(l.z)-D*.5+rd),k=q.x>0.&&q.y>0.?q/max(length(q),1e-5):(q.x>q.y?vec2(1,0):vec2(0,1));vec3 n=vo(normalize(vec3(g*k.x,sign(l.z)*k.y)),gp[gi]);float ao=1.;if(k.x>.3){float v=gs(l.xy+g*.55,gi);ao=clamp(.35+1.25*v,.25,1.);}ao*=mix(.45,1.,smoothstep(-.1,1.,l.y));float sb=1.;if(dot(n,L)>0.)sb=k.x>.5?smoothstep(.0,.5,gs(l.xy+normalize(dl(L,gp[gi]).xy)*.5,gi)):1.;return laca(p,n,d,COB,ao,sb,mv*(1.-smoothstep(.93,1.,k.y)));}
  if(m==2){vec3 l=rol(loc(p,bp));vec2 e=vec2(.012,-.012);vec3 n=normalize(e.xyy*mp(l+e.xyy).x+e.yyx*mp(l+e.yyx).x+e.yxy*mp(l+e.yxy).x+e.xxx*mp(l+e.xxx).x);vec3 w=vo(dr(n),bp);float ab=dr(n).y;float ao=mix(.42,1.,smoothstep(-.4,.9,w.y));
-  if(id<1.5){if(n.y>.7){vec3 c=vec3(.016,.015,.02);return c*(.5+1.6*max(dot(w,L),0.)*sombra(p+w*.06))+.012;}if(n.y<-.7){float g=9.;vec2 q=vec2(l.x,l.z)*1.98+vec2(5.28,1.5);for(int i=0;i<5;i++)g=min(g,gs(q-vec2(gm[i],0.),i));vec3 c=mix(vec3(1.,.95,.93),ROSA*vec3(.95,.7,.85),smoothstep(-pe,pe,g));return c*(.62+.5*max(dot(w,L),0.))+min(reflexo(p,reflect(d,w),.05)*.03,vec3(.09));}float z=fract((l.y-cur(l.x)+.1)/.2*3.);vec3 c=mix(vec3(.72,.47,.27),vec3(.86,.66,.44),step(.5,z));return c*(.42*ao+.62*max(dot(w,L),0.));}
+  if(id<1.5){if(n.y>.7){vec3 c=vec3(.016,.015,.02);return c*(.5+1.6*max(dot(w,L),0.)*sombra(p+w*.06))+.012;}if(n.y<-.7){float g=9.;vec2 q=vec2(l.x,l.z)*1.98+vec2(5.28,1.5);for(int i=0;i<5;i++)g=min(g,gs(q-vec2(gm[i],0.),i));vec3 c=mix(vec3(1.,.95,.93),ROSA*vec3(.95,.7,.85),smoothstep(-1.,1.,g*abs(dot(d,w))/(pe*2.)));return c*(.62+.5*max(dot(w,L),0.))+min(reflexo(p,reflect(d,w),.05)*.03,vec3(.09));}float z=fract((l.y-cur(l.x)+.1)/.2*3.);vec3 c=mix(vec3(.72,.47,.27),vec3(.86,.66,.44),step(.5,z));return c*(.42*ao+.62*max(dot(w,L),0.));}
   if(id<2.5){vec2 v=vec2(abs(l.x)-${EIXO},l.y+.78);float sx=sign(l.x);v.x*=sx;float c=length(v),an=atan(v.y,v.x)+br.z*0.+br.w;float nl=max(dot(w,L),0.);vec3 k=ROSA*vec3(.88,.62,.78);if(c<.3&&abs(n.z)>.4){float z=abs(fract(an/6.28318*5.)-.5);k=mix(vec3(.9,.88,.85),vec3(.05,.05,.07),smoothstep(.2,.24,z)*step(.1,c));}else if(c<.47&&c>.41&&abs(n.z)>.6)k=vec3(.93,.5,.64);vec3 x=k*(vec3(.42,.42,.5)*ao+vec3(.72,.69,.64)*nl);return x+reflexo(p,reflect(d,w),.3)*(.03+.35*pow(1.-max(dot(-d,w),0.),5.))*ao;}
   return reflexo(p,reflect(d,w),.25)*vec3(.5,.5,.54)*ao+.03;}
  float lz=log2(max(pe*92.,1.));
@@ -420,12 +422,13 @@ vec3 cena(vec2 fc){vec2 u=((fc+J)*2.-R)/R.y*fv;vec3 d=normalize(cf+cr*u.x+cu*u.y
  float cc=circ(p),k=1.-smoothstep(.93,1.07,cc);if(k>0.&&!face){vec3 z=mix(vec3(.96,.2,.42),vec3(.84,.075,.27),smoothstep(0.,1.,cc));vec3 c=z*(.36+.72*s)*mix(1.,ao,.6);if(uu<.06){vec2 q=(p.xy-wd[3].xy)/wd[3].z;if(abs(q.x)<2.&&abs(q.y)<.5){float l=log2(max(pe*256./wd[3].z,1.));c=mix(c,vec3(1.,.96,.94)*(.45+.55*s),textureLod(W,vec3(q.x*.25+.5,.5-q.y,3.),l).r);}}return mix(alb*lz3,c,k);}
  if(face){float z=smoothstep(0.,-7.,v0);return PAPEL*mix(vec3(.865,.85,.835),vec3(1.),z);}
  return alb*lz3;}
-void main(){vec3 c=max(cena(gl_FragCoord.xy),0.);c=mix(c,1.-exp(-(c-.93)/.07)*.07,step(.93,c));c=mix(c*12.92,1.055*pow(max(c,1e-4),vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c,1.);}`;
-  // passada final: contorno macio enquanto anda e encontro com o papel da página em cima e embaixo
+void main(){vec2 fc=gl_FragCoord.xy;if(fc.x>N.x&&fc.y>N.y&&fc.x<N.z&&fc.y<N.w){o=vec4(0.,0.,0.,1.);return;}vec3 c=max(cena(fc),0.);c=mix(c,1.-exp(-(c-.93)/.07)*.07,step(.93,c));c=mix(c*12.92,1.055*pow(max(c,1e-4),vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c,1.);}`;
+  // passada final: junta o cenário com o nome (desenhado à parte, sempre nítido), contorno macio enquanto anda e encontro com o papel da página
   const FF = `#version 300 es
-precision highp float;out vec4 o;uniform sampler2D ac;uniform vec2 R,E,Z;uniform float ax;const vec3 P=vec3(246.,243.,238.)/255.;
-vec3 g(vec2 p){return texture(ac,min(p,E-.5)/Z).rgb;}float l(vec3 c){return dot(c,vec3(.299,.587,.114));}
-void main(){vec2 u=gl_FragCoord.xy/R,p=u*E;vec3 c=g(p);if(ax>.5){float a=l(g(p+vec2(-1,-1))),b=l(g(p+vec2(1,-1))),d=l(g(p+vec2(-1,1))),e=l(g(p+vec2(1,1))),m=l(c),mi=min(m,min(min(a,b),min(d,e))),ma=max(m,max(max(a,b),max(d,e)));if(ma-mi>.05){vec2 q=vec2(-((a+b)-(d+e)),(a+d)-(b+e));q=clamp(q/(min(abs(q.x),abs(q.y))+max((a+b+d+e)*.03125,.0078)),-6.,6.);vec3 A=.5*(g(p-q/6.)+g(p+q/6.)),B=A*.5+.25*(g(p-q*.5)+g(p+q*.5));float z=l(B);c=z<mi||z>ma?A:B;}}
+precision highp float;out vec4 o;uniform sampler2D ac,nm;uniform vec2 R,E,Z,En,Zn;uniform vec4 B;uniform float ax,pl;const vec3 P=vec3(246.,243.,238.)/255.;
+vec3 g(sampler2D s,vec2 p,vec2 e,vec2 z){return texture(s,min(p,e-.5)/z).rgb;}float l(vec3 c){return dot(c,vec3(.299,.587,.114));}
+vec3 liso(sampler2D s,vec2 p,vec2 E,vec2 Z){vec3 c=g(s,p,E,Z);if(ax>.5){float a=l(g(s,p+vec2(-1,-1),E,Z)),b=l(g(s,p+vec2(1,-1),E,Z)),d=l(g(s,p+vec2(-1,1),E,Z)),e=l(g(s,p+vec2(1,1),E,Z)),m=l(c),mi=min(m,min(min(a,b),min(d,e))),ma=max(m,max(max(a,b),max(d,e)));if(ma-mi>.05){vec2 q=vec2(-((a+b)-(d+e)),(a+d)-(b+e));q=clamp(q/(min(abs(q.x),abs(q.y))+max((a+b+d+e)*.03125,.0078)),-6.,6.);vec3 A=.5*(g(s,p-q/6.,E,Z)+g(s,p+q/6.,E,Z)),B=A*.5+.25*(g(s,p-q*.5,E,Z)+g(s,p+q*.5,E,Z));float z=l(B);c=z<mi||z>ma?A:B;}}return c;}
+void main(){vec2 f=gl_FragCoord.xy,u=f/R,q=min(f-B.xy,B.zw-f);float w=clamp((min(q.x,q.y)-pl*.25)/(pl*.75),0.,1.);w=w*w*(3.-2.*w);vec3 c=vec3(0.);if(w<1.)c=liso(ac,u*E,E,Z);if(w>0.)c=mix(c,liso(nm,u*En,En,Zn),w);
  float k=smoothstep(0.,.13,u.y)*smoothstep(0.,.1,1.-u.y);c=mix(P,c,k);c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;o=vec4(c,1.);}`;
 
   // ── desenho das letras: distância exata até o contorno do logo, calculada fora da linha principal ──
@@ -463,11 +466,21 @@ void main(){vec2 u=gl_FragCoord.xy/R,p=u*E;vec3 c=g(p);if(ax>.5){float a=l(g(p+v
     gl.bindVertexArray(gl.createVertexArray()); tamanho(); pronto = true; sec.classList.add('pronta'); acorda();
   };
 
-  // ── tamanho e qualidade: a imagem anda mais leve e, parada, se refina até ficar perfeita ──
-  let cw = 0, ch = 0, escala = 1, teto = 1, lento = 0, bom = 0;
+  // ── tamanho e qualidade: o nome sai sempre nítido; quando o aparelho pede alívio, só o cenário de trás fica mais leve. Parado, tudo se refina ──
+  // cw, ch: a tela inteira na nitidez do aparelho; lw, lh: o cenário. NIVEIS: [cenário, nome], em pontos por pixel da página, enquanto anda
+  let cw = 0, ch = 0, lw = 0, lh = 0, dens = 1, fundo = 1, nome = null, nivel = 0, NIVEIS = [[1, 1]];
+  const alvoTela = (un, w, h) => { const t = textura(un, gl.TEXTURE_2D, gl.LINEAR, () => gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, w, h)), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; };
   const tamanho = () => {
-    const r = palco.getBoundingClientRect(); if (!r.width) return; teto = Math.min(devicePixelRatio || 1, r.width < 700 ? 2 : 1.75); const w = Math.round(r.width * teto), h = Math.round(r.height * teto); if (w === cw && h === ch) return; cw = cv.width = w; ch = cv.height = h; if (!tela) escala = Math.min(1, (r.width < 700 ? 1.35 : 1.15) / teto);
-    if (tela) { gl.deleteTexture(tela.t); gl.deleteFramebuffer(tela.f); } const t = textura(0, gl.TEXTURE_2D, gl.LINEAR, () => gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, w, h)), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); tela = { t, f }; amostra = 0; };
+    const r = palco.getBoundingClientRect(); if (!r.width) return; const cel = r.width < 700, d = devicePixelRatio || 1, D = Math.min(d, cel ? 3 : 1.75), F = Math.min(d, cel ? 2 : 1.75), w = Math.round(r.width * D), h = Math.round(r.height * D); if (w === cw && h === ch) return;
+    cw = cv.width = w; ch = cv.height = h; dens = D; fundo = F; lw = Math.round(r.width * F); lh = Math.round(r.height * F); NIVEIS = cel ? [[1.2, 2.2], [1, 2], [.85, 1.7]] : [[1.15, 1.75], [.9, 1.5], [.75, 1.25]];
+    for (const a of [tela, nome]) if (a) { gl.deleteTexture(a.t); gl.deleteFramebuffer(a.f); } tela = alvoTela(0, lw, lh); nome = alvoTela(5, cw, ch); amostra = 0; };
+  // de 12 em 12 quadros: se está lento, desce um nível. Se descer não ajudou, o limite é do aparelho (modo de pouca energia, 30 quadros): volta e fica nítido
+  let soma = 0, conta12 = 0, prova = 0, base = 1 / 60, folga = 0, sobe = true;
+  const ritmo = bruto => {
+    soma += bruto; if (++conta12 < 12) return; const m = soma / 12; soma = conta12 = 0; if (m < .02) base = 1 / 60;
+    if (prova && m > prova * .9) { nivel--; base = m; prova = 0; return; } prova = 0;
+    if (m > base * 1.45) { folga = 0; if (nivel < 2) { nivel++; prova = m; } } else if (nivel && sobe && ++folga > 7) { folga = 0; nivel--; sobe = false; }
+  };
 
   // ── câmera: um percurso com o skate ──            x, giro, altura, largura vista (pc, cel), alvo y (pc, cel), alvo x (pc)
   const CAM = [[-20, .5, .13, 30, 17, 4.6, 4.6, -6.5], [4, .42, .12, 29, 16.5, 4.8, 4.6, -6.2], [30, -.1, .07, 31, 16.2, 5.6, 3.4, 0], [48, -.22, .1, 32, 16.5, 5.4, 3.4, .5], [66, -.2, .13, 31, 16.2, 5.4, 3.4, 0], [88, -.04, .08, 33, 17, 5.6, 3.6, 1.5], [110, .1, .055, 36, 19.5, 6, 4.4, 1.5], [130, .3, .03, 33, 18, 4.8, 3.6, 2], [149, .3, -.07, 30, 17, 4.6, 3.4, 0], [159.5, .16, -.06, 33, 18, 4.3, 3, 0], [180, .16, -.06, 33, 18, 4.3, 3, 0]];
@@ -489,20 +502,27 @@ void main(){vec2 u=gl_FragCoord.xy/R,p=u*E;vec3 c=g(p);if(ax>.5){float a=l(g(p+v
   const desenha = parado => {
     const [y, an] = skate(x), k = camera(x), pc = lim((cw / ch - .72) / .6), LG = mistura(k[4], k[3], pc), fov = mistura(.33, .26, pc), dist = LG / 2 / (cw / ch * fov), gi = k[1] + cxm * .07, al = k[2] + cym * .035;
     const n = [Math.sin(gi) * Math.cos(al), Math.sin(al), Math.cos(gi) * Math.cos(al)], alvoY = mistura(k[6], k[5], pc) + mistura(1.6, 0, pc), c = [x + k[7] * pc, y + alvoY, 0], f = n.map(v => -v), rr = [Math.cos(gi), 0, -Math.sin(gi)], u = [rr[1] * f[2] - rr[2] * f[1], rr[2] * f[0] - rr[0] * f[2], rr[0] * f[1] - rr[1] * f[0]];
-    const E = [Math.max(2, Math.round(cw * (parado ? 1 : escala))), Math.max(2, Math.round(ch * (parado ? 1 : escala)))]; amostra = parado ? amostra + 1 : 0;
+    const [nf, nn] = NIVEIS[nivel], ef = parado ? 1 : Math.min(1, nf / fundo), en = parado ? 1 : Math.min(1, nn / dens), E = [Math.round(lw * ef), Math.round(lh * ef)], En = [Math.round(cw * en), Math.round(ch * en)]; amostra = parado ? amostra + 1 : 0;
     gl.useProgram(P.p); const f1 = (n, v) => gl.uniform1f(P.u(n), v), f2 = (n, a, b) => gl.uniform2f(P.u(n), a, b), f3 = (n, v) => gl.uniform3fv(P.u(n), v), f4 = (n, a, b, c, d) => gl.uniform4f(P.u(n), a, b, c, d); ['G', 'T', 'W', 'S'].forEach((n, i) => gl.uniform1i(P.u(n), i + 1));
-    f2('R', ...E); f2('J', parado ? halton(amostra, 2) - .5 : 0, parado ? halton(amostra, 3) - .5 : 0); f3('cp', c.map((v, i) => v + n[i] * dist)); f3('cf', f); f3('cr', rr); f3('cu', u); f1('fv', fov);
+    const olho = c.map((v, i) => v + n[i] * dist); f2('J', parado ? halton(amostra, 2) - .5 : 0, parado ? halton(amostra, 3) - .5 : 0); f1('mv', parado ? 0 : 1); f3('cp', olho);
+    // retângulo do nome e do skate na tela, em pontos do desenho
+    const q4 = [1e9, 1e9, -1e9, -1e9], ponto = (X, Y, z) => { const v = [X - olho[0], Y - olho[1], z - olho[2]], t = v[0] * f[0] + v[1] * f[1] + v[2] * f[2], a = ((v[0] * rr[0] + v[1] * rr[1] + v[2] * rr[2]) / t / fov * ch + cw) / 2, b = ((v[0] * u[0] + v[1] * u[1] + v[2] * u[2]) / t / fov * ch + ch) / 2; q4[0] = Math.min(q4[0], a); q4[1] = Math.min(q4[1], b); q4[2] = Math.max(q4[2], a); q4[3] = Math.max(q4[3], b); }; f3('cf', f); f3('cr', rr); f3('cu', u); f1('fv', fov);
     const s = [-.44, .66, .61], l = Math.hypot(...s); f3('L', s.map(v => v / l)); f1('luzr', 1 - S(141, 153, x) * mistura(.55, 1, 1 - pc)); f2('gt', letras.w, letras.h); f2('pn', PAINEL.x, PAINEL.y); f1('sw', x + 3.5 - PAINEL.x); gl.uniform3f(P.u('foco'), 160, 13.3, 7.7);
-    const ALT = 1.38, C = Math.cos(an), Z = Math.sin(an), by = y + ALT + pulo; f4('bp', x - Z * ALT, by + (C - 1) * ALT, C, Z); const gg = 2 * Math.PI * S(0, 1, giro); f4('br', Math.cos(gg), Math.sin(gg), 0, x / .6); const cen = 5.28;
-    L5.forEach((l, i) => { const [a, b, m, o] = letras.caixas[i], meio = (a + b) / 2; f1(`gm[${i}]`, meio); const dx = meio - cen, dy = .1 + l.y + pulo * .32 + (giro ? Math.sin(Math.PI * giro) * 1.5 : 0), q = an + l.a, X = x - Z * ALT + C * dx - Z * dy, Y = by + (C - 1) * ALT + Z * dx + C * dy; f4(`gp[${i}]`, X, Y, Math.cos(q), Math.sin(q)); f4(`gb[${i}]`, a - meio, b - meio, m, o); });
+    const ALT = 1.38, C = Math.cos(an), Z = Math.sin(an), by = y + ALT + pulo, mr = giro ? 1.9 : 0; f4('bp', x - Z * ALT, by + (C - 1) * ALT, C, Z); const gg = 2 * Math.PI * S(0, 1, giro); f4('br', Math.cos(gg), Math.sin(gg), 0, x / .6); const cen = 5.28; for (const a of [-6.75, 6.75]) for (const b of [-Math.max(1.45, mr), Math.max(.75, mr)]) for (const z of [-1.9, 1.9]) ponto(x - Z * ALT + C * a - Z * b, by + (C - 1) * ALT + Z * a + C * b, z);
+    L5.forEach((l, i) => { const [a, b, m, o] = letras.caixas[i], meio = (a + b) / 2; f1(`gm[${i}]`, meio); const dx = meio - cen, dy = .1 + l.y + pulo * .32 + (giro ? Math.sin(Math.PI * giro) * 1.5 : 0), q = an + l.a, X = x - Z * ALT + C * dx - Z * dy, Y = by + (C - 1) * ALT + Z * dx + C * dy; f4(`gp[${i}]`, X, Y, Math.cos(q), Math.sin(q)); f4(`gb[${i}]`, a - meio, b - meio, m, o); for (const g of [a - meio, b - meio]) for (const t of [m, o]) for (const z of [-.6, .6]) ponto(X + Math.cos(q) * g - Math.sin(q) * t, Y + Math.sin(q) * g + Math.cos(q) * t, z); });
     const cel = 1 - pc; ETAPAS.forEach((e, i) => f4(`wd[${i}]`, e.x + (i == 2 ? cel * -4 : 0), e.y - cel * (i == 3 ? -.2 : 1), mistura(i == 3 ? 5.3 : 6.4, i == 3 ? 4.6 : 4.1, cel), 0));
-    gl.bindFramebuffer(gl.FRAMEBUFFER, tela.f); gl.viewport(0, 0, ...E); if (amostra > 1) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / amostra); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); } gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND);
-    if (parado && amostra < 3) return; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cw, ch); gl.useProgram(F.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tela.t); gl.uniform1i(F.u('ac'), 0); gl.uniform2f(F.u('R'), cw, ch); gl.uniform2f(F.u('E'), ...E); gl.uniform2f(F.u('Z'), cw, ch); gl.uniform1f(F.u('ax'), parado ? 0 : 1); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const pl = 16 * dens, B = [q4[0] - pl, q4[1] - pl, q4[2] + pl, q4[3] + pl], kx = E[0] / cw, ky = E[1] / ch, nx = En[0] / cw, ny = En[1] / ch, a = [Math.max(0, Math.floor(B[0] * nx)), Math.max(0, Math.floor(B[1] * ny))], b = [Math.min(En[0], Math.ceil(B[2] * nx)), Math.min(En[1], Math.ceil(B[3] * ny))];
+    if (amostra > 1) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / amostra); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
+    // o cenário inteiro, pulando o miolo que o nome vai cobrir; depois só o retângulo do nome, na nitidez do aparelho
+    gl.bindFramebuffer(gl.FRAMEBUFFER, tela.f); gl.viewport(0, 0, ...E); f2('R', ...E); f4('N', (B[0] + pl) * kx + 3, (B[1] + pl) * ky + 3, (B[2] - pl) * kx - 3, (B[3] - pl) * ky - 3); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (b[0] > a[0] && b[1] > a[1]) { gl.bindFramebuffer(gl.FRAMEBUFFER, nome.f); gl.viewport(0, 0, ...En); gl.enable(gl.SCISSOR_TEST); gl.scissor(a[0], a[1], b[0] - a[0], b[1] - a[1]); f2('R', ...En); f4('N', 0, 0, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST); }
+    gl.disable(gl.BLEND); if (parado && amostra < 3) return;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cw, ch); gl.useProgram(F.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tela.t); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, nome.t); gl.uniform1i(F.u('ac'), 0); gl.uniform1i(F.u('nm'), 5); gl.uniform2f(F.u('R'), cw, ch); gl.uniform2f(F.u('E'), ...E); gl.uniform2f(F.u('Z'), lw, lh); gl.uniform2f(F.u('En'), ...En); gl.uniform2f(F.u('Zn'), cw, ch); gl.uniform4f(F.u('B'), ...B); gl.uniform1f(F.u('pl'), pl); gl.uniform1f(F.u('ax'), parado ? 0 : 1); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const textos = () => { const e = x < 13 ? -1 : x < 48 ? 0 : x < 81 ? 1 : x < 132 ? 2 : x < 144 ? 2.5 : 3; if (e !== etapa) { etapa = e; tit.classList.toggle('foi', e >= 0); passos.forEach((p, i) => p.classList.toggle('on', i === e)); dica.classList.toggle('foi', e >= 0); } };
   const roda = t => {
     quadro = 0; if (!naTela || morto || !pronto) return; const bruto = (t - antes) / 1000, dt = lim(bruto || .016, .004, .033); antes = t; le(); const meio = dt / 2; passo(meio); const vivo = passo(meio); textos();
-    if (vivo) { if (bruto < .2) { if (bruto > .024) { lento++; bom = 0; } else { bom++; if (bom > 40) lento = 0; } if (lento > 7 && escala > .5) { escala = Math.max(.5, escala * .84); lento = 0; } } desenha(false); quadro = requestAnimationFrame(roda); }
+    if (vivo) { if (bruto < .2) ritmo(bruto); desenha(false); quadro = requestAnimationFrame(roda); }
     else if (amostra < 28) { desenha(true); quadro = requestAnimationFrame(roda); }
   };
   const acorda = () => { if (!quadro && naTela && pronto && !morto) { antes = performance.now(); quadro = requestAnimationFrame(roda); } };
@@ -511,7 +531,7 @@ void main(){vec2 u=gl_FragCoord.xy/R,p=u*E;vec3 c=g(p);if(ax>.5){float a=l(g(p+v
   addEventListener('scroll', acorda, { passive: true }); addEventListener('resize', () => { if (pronto) { tamanho(); acorda(); } }); new IntersectionObserver(([e]) => { naTela = e.isIntersecting; if (naTela) { le(); if (Math.abs(alvo - x) > 40) x = alvo; acorda(); } }).observe(palco);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); morto = true; desiste(); });
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); monta().catch(e => { console.error('pista', e); desiste(); }); } }, { rootMargin: '220% 0px' }).observe(sec);
-  window.pista = { pronta: () => pronto, est: () => ({ x, escala, cw, ch }), pula };
+  window.pista = { pronta: () => pronto, est: () => ({ x, nivel, base, cw, ch }), pula };
 })();
 
 </script>
