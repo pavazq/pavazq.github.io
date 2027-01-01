@@ -13,7 +13,7 @@
   <script>document.documentElement.className='espera'</script>
   <script>
   (function(){
-    var BUILD = 'v-20270101-1037';
+    var BUILD = 'v-20270101-1046';
     try { if (sessionStorage.getItem('pv-rl')) return; } catch(e){}
     fetch('version.txt?_=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.text() : ''; })
@@ -94,7 +94,10 @@ h1{font-size:clamp(34px,4.5vw,76px)}h1 span{display:block;overflow:hidden;paddin
 .sis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,38px);margin-top:clamp(28px,4.5vh,52px)}.sis a{display:block}.sis .janela{transition:transform .8s var(--curva)}.sis .vista{aspect-ratio:16/10}.sis .barra{height:28px}.sis .barra b{font-size:12.5px}.sis a:hover .janela{transform:translateY(-8px)}.sis a>b{display:block;margin-top:24px;font:600 clamp(20px,1.6vw,26px)/1.2 var(--tit);letter-spacing:-.02em}.sis p{margin-top:6px;color:var(--suave);font-size:17px;max-width:24em}
 
 .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 60px}.cab h2{font-size:clamp(33px,4.5vw,76px);max-width:11em}.cab p{max-width:21em;color:var(--suave);font-size:clamp(18px,1.4vw,22px);text-wrap:pretty}.cab .mais{display:inline-block;margin-top:6px}
-.evento{padding:var(--vao) var(--lado) 0}.fotos{display:grid;grid-template-columns:5fr 4fr 3fr;gap:clamp(14px,1.8vw,30px);align-items:end;margin-top:clamp(36px,6vh,70px)}.fotos figure{overflow:hidden;border-radius:clamp(12px,1.3vw,20px);background:#2a1712}.f1{aspect-ratio:9/10.4}.f2{aspect-ratio:3/3.7;margin-bottom:clamp(30px,6vw,110px)}.f3{aspect-ratio:1/1.12}.fotos img{width:100%;height:110%;object-fit:cover;will-change:transform}.f3 img{height:104%;object-position:70% 40%}.flores{grid-template-columns:8fr 4fr;align-items:start;margin-top:clamp(14px,1.8vw,30px)}.f4{aspect-ratio:3/2}.f5{aspect-ratio:3/4;margin-top:clamp(30px,5vw,90px)}
+/* o dia da Tecbas: título e as cinco fotos cabem juntos na tela; a mesa é onde elas se bagunçam com o mouse */
+.evento{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8.4fr);gap:clamp(28px,4vw,76px);align-items:center;padding:var(--vao) var(--lado) 0}.evento .cab{display:block}.evento .cab p{margin-top:clamp(14px,2vh,24px)}
+.mesa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(10px,1vw,18px);height:clamp(340px,min(100svh - 210px,46vw),780px)}
+.mesa figure{position:relative;overflow:hidden;border-radius:clamp(10px,1vw,16px);background:#2a1712;box-shadow:0 0 0 4px var(--papel);grid-column:span 2;will-change:transform}.mesa .f4{grid-column:span 4}.mesa img{width:100%;height:100%;object-fit:cover}.f1 img{object-position:62% 34%}.f2 img{object-position:50% 78%}.f3 img{object-position:70% 40%}.f5 img{object-position:50% 30%}
 
 /* recados: papel, linhas finas e tinta. O cobalto só marca o que já tocou */
 .recados{padding:var(--vao) var(--lado) 0}.falas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,130px);align-items:start;margin-top:clamp(36px,6vh,70px)}.vozes{border-top:1px solid rgba(21,19,26,.2)}
@@ -147,14 +150,14 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
  .sis{grid-template-columns:1fr;gap:44px}
  .serv li{grid-template-columns:1fr}
  .falas{grid-template-columns:1fr;gap:60px}.voz{gap:6px 16px}
- .fotos{grid-template-columns:1fr 1fr;gap:12px;align-items:start}.f1{grid-column:1/3;aspect-ratio:1/1.02}.f2,.f3{aspect-ratio:3/3.9;margin:0}.flores{margin-top:12px}.f4{grid-column:1/3;aspect-ratio:1/1.02}.f5{grid-column:1/3;aspect-ratio:4/5;margin:0}
+ .evento{grid-template-columns:minmax(0,1fr)}.mesa{height:72vw}
  .pista ol{grid-template-columns:1fr;gap:30px}.viva li p{font-size:19px;max-width:17em}.viva li{bottom:13svh}.viva .dica{bottom:13svh}.viva h2{top:88px;font-size:clamp(35px,10vw,52px)}.pista.viva{height:580vh}
  .duvidas,.contato{grid-template-columns:1fr}summary{font-size:18.5px;padding:21px 0}details p{padding-right:20px}
  .fim{padding-top:calc(var(--vao)*.6 + 42vw)}.pisca{width:46vw;left:44%;bottom:1vw;transform:translateY(60vw) rotate(4deg)}.rod{margin-top:5vw}
 }
 @media (min-width:861px) and (max-width:1240px){.fone,.obra:nth-child(even) .fone{right:0;bottom:-11%}.obra:nth-child(even) .fone{right:auto;left:0}.leg p{font-size:16.5px}}
 @media (min-width:600px) and (max-width:860px){.obra{grid-template-columns:1fr 290px}.obra:nth-child(even){grid-template-columns:290px 1fr}.obra .fone,.obra:nth-child(even) .fone{margin-top:-110px}}
-@media (min-width:600px) and (max-width:860px){.flores{grid-template-columns:8fr 4fr}.f4,.f5{grid-column:auto}.f4{aspect-ratio:3/2}.f5{aspect-ratio:3/4}}
+@media (max-width:599px){.mesa{height:auto;grid-template-rows:none}.mesa figure{grid-column:span 3;aspect-ratio:1/.94}.mesa .f4{grid-column:1/-1;aspect-ratio:3/2.1}.mesa .f5,.mesa .f1{aspect-ratio:1/1.12}}
 @media (min-width:600px) and (max-width:860px) and (max-aspect-ratio:1/1){.filme img,.filme video{object-position:50% 36%}}
 @media (max-width:860px) and (min-aspect-ratio:1/1){.filme img,.filme video{object-position:22% 30%}h1 em{display:inline}}
 @media (max-width:359px){.acoes{gap:18px;white-space:nowrap}.acoes a{font-size:15.5px}.acoes a:first-child{padding-inline:20px}}
@@ -212,9 +215,8 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
   <section class="evento" id="evento">
     <!-- fonte: as próprias fotos (telão com o nome e as cores da Tecbas, site da Tecbas aberto no celular). A terceira era um retrato da Paloma olhando o telão: saiu a pedido dela em 31/12/2026 e entrou a IMG_9827, uma pessoa de costas com o site no celular -->
     <div class="cab"><h2 class="sobe">O dia de mostrar a Tecbas.</h2><p class="sobe">A marca no telão e o site aberto no celular de quem estava lá.</p></div>
-    <div class="fotos"><figure class="f1" data-desliza><img src="img/home/fo-celular.webp" alt="Uma pessoa segura o celular com o site da Tecbas aberto" loading="lazy" decoding="async"/></figure><figure class="f2" data-desliza><img src="img/home/fo-telao.webp" alt="O telão com o celular e as cores da Tecbas, atrás de um buquê de lírios" loading="lazy" decoding="async"/></figure><figure class="f3" data-desliza><img src="img/home/fo-mao.webp" alt="Uma pessoa, de costas, olha o site no celular durante a apresentação" loading="lazy" decoding="async"/></figure></div>
-    <!-- fonte: fotos do evento (IMG_9849 e IMG_9850), pedidas pela Paloma em 01/01/2027: a Néia, diretora da Tecbas, entrega a flor para ela -->
-    <div class="fotos flores"><figure class="f4" data-desliza><img src="img/home/fo-flores.webp" srcset="img/home/fo-flores-p.webp 1000w, img/home/fo-flores-m.webp 1300w, img/home/fo-flores.webp 1740w" sizes="(max-width:600px) 110vw, 62vw" alt="A Néia, da Tecbas, sorri ao entregar um vaso de lírios para a Paloma" loading="lazy" decoding="async"/></figure><figure class="f5" data-desliza><img src="img/home/fo-abraco.webp" srcset="img/home/fo-abraco-p.webp 640w, img/home/fo-abraco.webp 1000w" sizes="(max-width:860px) 94vw, 31vw" alt="A Néia e a Paloma se abraçam, com os lírios no meio" loading="lazy" decoding="async"/></figure></div>
+    <!-- fonte: as duas da flor são IMG_9849 e IMG_9850, pedidas pela Paloma em 01/01/2027: a Néia, diretora da Tecbas, entrega a flor para ela -->
+    <div class="mesa" id="mesa"><figure class="f4"><img src="img/home/fo-flores.webp" srcset="img/home/fo-flores-p.webp 1000w, img/home/fo-flores-m.webp 1300w, img/home/fo-flores.webp 1740w" sizes="(max-width:599px) 94vw, (max-width:860px) 62vw, 41vw" alt="A Néia, da Tecbas, sorri ao entregar um vaso de lírios para a Paloma" loading="lazy" decoding="async"/></figure><figure class="f5"><img src="img/home/fo-abraco.webp" srcset="img/home/fo-abraco-p.webp 640w, img/home/fo-abraco.webp 1000w" sizes="(max-width:599px) 47vw, (max-width:860px) 31vw, 21vw" alt="A Néia e a Paloma se abraçam, com os lírios no meio" loading="lazy" decoding="async"/></figure><figure class="f1"><img src="img/home/fo-celular-p.webp" alt="Uma pessoa segura o celular com o site da Tecbas aberto" loading="lazy" decoding="async"/></figure><figure class="f2"><img src="img/home/fo-telao-p.webp" alt="O telão com o celular e as cores da Tecbas, atrás de um buquê de lírios" loading="lazy" decoding="async"/></figure><figure class="f3"><img src="img/home/fo-mao-p.webp" alt="Uma pessoa, de costas, olha o site no celular durante a apresentação" loading="lazy" decoding="async"/></figure></div>
   </section>
 
   <section class="pista" id="como">
@@ -277,7 +279,7 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
   video.addEventListener('playing', solta); setTimeout(solta, calmo ? 0 : 2500);
   const fila = new Promise(pronto => addEventListener('scroll', async () => {
     solta(); setTimeout(pronto, 5000); const antes = innerWidth > 860 ? 99 : 4; let n = 0;
-    for (const i of $$('.obras img,.fotos img')) {
+    for (const i of $$('.obras img,.mesa img')) {
       if (!i.complete || !i.currentSrc) { const ok = new Promise(f => { i.addEventListener('load', f, { once: true }); i.addEventListener('error', f, { once: true }); }); i.loading = 'eager'; if (!i.complete || !i.currentSrc) await ok; }
       if (++n === antes) pronto();
     }
@@ -294,7 +296,7 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
     new IntersectionObserver(([e]) => { perto = e.isIntersecting; perto ? toca() : v.pause(); }, { rootMargin: '30% 0px' }).observe(v.closest('.vista'));
   });
 
-  const topo = $('#topo'), folha = $('.folha'), filme = $('#filme'), desliza = $$('[data-desliza]');
+  const topo = $('#topo'), folha = $('.folha'), filme = $('#filme');
   let ultimo = 0, marcado = false;
   // Projetos: a página corre dentro da janela e do celular conforme a pessoa rola; o movimento tem um atraso macio
   const telas = $$('.corre').map(m => ({ m, cx: m.closest('.janela,.fone'), v: 0, alvo: 0, max: 0 })); let correndo = false;
@@ -309,9 +311,41 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
     if (y < h * 1.1) filme.style.transform = `translateY(${y * .32}px) scale(${1 + y / h * .05})`;
     for (const o of telas) { const r = o.cx.getBoundingClientRect(); if (r.top < h * 1.2 && r.bottom > -h * .2) o.alvo = lim(((h - r.height) / 2 - r.top) / Math.max(r.height * .85, h * .45)); }
     if (!correndo) { correndo = true; requestAnimationFrame(corre); }
-    desliza.forEach(e => { const m = e.getBoundingClientRect(); if (m.top < h && m.bottom > 0) { const f = e.firstElementChild; f.style.transform = `translateY(${lim((h - m.top) / (h + m.height)) * (m.height - f.offsetHeight)}px)`; } });
   };
   const pede = () => { if (!marcado) { marcado = true; requestAnimationFrame(rola); } };
+
+  // ═══ As fotos da Tecbas ═══
+  // O mouse empurra as fotos como uma mão passando por cima da mesa: elas vão para o lado do movimento e giram um pouco. Quando ele sai, se arrumam
+  const mesa = $('#mesa');
+  if (!calmo) {
+    const fotos = [...mesa.children].map((e, i) => { const [x, y, r] = [[-18, 6, -2], [20, -8, 4], [-14, 14, 3.5], [4, 18, -3], [18, 12, -4.5]][i]; return { e, p: [x, y, r], v: [0, 0, 0], a: [x, y, r], lado: i % 2 ? 1 : -1 }; });
+    let quadro = 0, antes = 0, px = null, py = 0, arruma = 0, frente = null, z = 1;
+    const mola = t => {
+      const dt = Math.min((t - antes) / 1000, .03); antes = t; let vivo = false;
+      for (const f of fotos) { for (let i = 0; i < 3; i++) { f.v[i] += ((f.a[i] - f.p[i]) * 110 - f.v[i] * 13) * dt; f.p[i] += f.v[i] * dt; if (Math.abs(f.v[i]) > .05 || Math.abs(f.a[i] - f.p[i]) > .02) vivo = true; } f.e.style.transform = `translate3d(${f.p[0].toFixed(2)}px,${f.p[1].toFixed(2)}px,0) rotate(${f.p[2].toFixed(3)}deg)`; }
+      quadro = vivo ? requestAnimationFrame(mola) : 0;
+    };
+    const anda = () => { if (!quadro) { antes = performance.now(); quadro = requestAnimationFrame(mola); } };
+    const volta = ms => { clearTimeout(arruma); arruma = setTimeout(() => { px = frente = null; fotos.forEach(f => { f.a = [0, 0, 0]; }); anda(); }, ms); };
+    mesa.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return; clearTimeout(arruma);
+      const m = mesa.getBoundingClientRect(), x = e.clientX - m.left, y = e.clientY - m.top; if (px === null) { px = x; py = y; return; }
+      const dx = lim(x - px, -90, 90), dy = lim(y - py, -90, 90), max = lim(m.width * .036, 14, 32); px = x; py = y;
+      for (const f of fotos) {
+        const w = f.e.offsetWidth / 2, h = f.e.offsetHeight / 2, ox = (x - f.e.offsetLeft + mesa.offsetLeft - w) / w, oy = (y - f.e.offsetTop + mesa.offsetTop - h) / h;
+        const d = Math.max(Math.abs(ox), Math.abs(oy)), forca = d < 1 ? 1 : lim(1 - (d - 1) / .9) * .45; if (!forca) continue;
+        if (d < 1 && frente !== f) { frente = f; f.e.style.zIndex = ++z; }
+        f.a[0] = lim(f.a[0] + dx * forca * .24, -max, max); f.a[1] = lim(f.a[1] + dy * forca * .18, -max * .7, max * .7);
+        f.a[2] = lim(f.a[2] + ((ox * dy - oy * dx) * .036 + Math.abs(dx) * .014 * f.lado) * forca, -4.5, 4.5);
+      }
+      anda();
+    });
+    mesa.addEventListener('pointerleave', () => volta(160));
+    mesa.addEventListener('pointerdown', e => { const f = e.pointerType === 'touch' && fotos.find(f => f.e.contains(e.target)); if (!f) return; f.e.style.zIndex = ++z; f.a = [14 * f.lado, -8, 5 * f.lado]; anda(); volta(700); }, { passive: true });
+    // chegam fora do lugar e se arrumam quando a pessoa chega nelas
+    fotos.forEach(f => { f.e.style.transform = `translate3d(${f.p[0]}px,${f.p[1]}px,0) rotate(${f.p[2]}deg)`; });
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); volta(250); } }, { threshold: .4 }).observe(mesa);
+  }
 
   // ═══ Recados dos clientes ═══
   // Áudio: arquivo em audio/, e aqui audio, dur (segundos), picos (0 a 1), frase (trecho literal), texto (transcrição), quem e papel.
