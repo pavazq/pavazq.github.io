@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#F6F3EE"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <title>A marca · hera. por Paloma Vazquez</title>
-<meta name="description" content="O nome, a flor, o logo, as cores e as letras da hera. O estúdio de Paloma Vazquez."/>
+<meta name="description" content="De onde vem o nome hera., o logo e as cores do estúdio de Paloma Vazquez."/>
 <link rel="icon" type="image/png" href="img/favicon.png"/>
 <link rel="canonical" href="https://herabuilder.com.br/marca.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://herabuilder.com.br/marca.html"/>
 <meta property="og:title" content="A marca · hera. por Paloma Vazquez"/>
-<meta property="og:description" content="O nome, a flor, o logo, as cores e as letras da hera. O estúdio de Paloma Vazquez."/>
+<meta property="og:description" content="De onde vem o nome hera., o logo e as cores do estúdio de Paloma Vazquez."/>
 <meta property="og:image" content="https://herabuilder.com.br/img/og-hera.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -69,6 +69,13 @@ footer{position:relative;overflow:hidden;background:var(--papel)}.fim{position:r
 @media (max-width:860px) and (min-aspect-ratio:1/1){.filme img,.filme video{object-position:22% 30%}h1 em{display:inline}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}h1 span i,.sobe,.pisca{transform:none!important}.sub,.acoes,.sobe{opacity:1!important}}
 /* ── página da marca: só o que a home não tem ── */
+.penas video{object-position:50% 40%!important}
+.vira{position:relative;height:340vh;border-radius:inherit}.palco3{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;border-radius:clamp(26px,3.4vw,54px) clamp(26px,3.4vw,54px) 0 0}
+.olho{position:absolute;z-index:1;left:0;top:0;border-radius:50%;overflow:hidden;will-change:transform;transform-origin:0 0}.olho img{width:100%;height:100%;object-fit:cover}.olho i{position:absolute;inset:0;background:var(--laca);opacity:0}
+.conta{position:absolute;z-index:2;left:var(--lado);right:var(--lado);bottom:clamp(40px,8vh,90px);color:#fff;font:600 clamp(30px,4.3vw,74px)/1.12 var(--tit);letter-spacing:-.03em;text-shadow:0 2px 40px rgba(2,2,10,.85)}.conta span{display:block;max-width:15em;text-wrap:balance}
+.palavra{position:absolute;left:50%;top:40%;width:min(80vw,1180px);transform:translate(-50%,-50%);color:var(--laca);opacity:0}.palavra svg{width:100%;height:auto;fill:currentColor}
+.dito{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(36px,8vh,90px);display:flex;justify-content:space-between;align-items:flex-end;gap:18px 60px;opacity:0}.dito h2{font-size:clamp(30px,3.9vw,66px);max-width:10em}.dito p{max-width:22em;color:var(--suave);font-size:clamp(18px,1.4vw,22px)}
+@media (max-width:860px){.vira{height:300vh}.palavra{width:86vw;top:36%}.dito{display:block;bottom:12vh}.dito p{margin-top:14px}}
 .abertura{min-height:560px}.abertura picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.abertura::after{background:linear-gradient(rgba(2,2,4,.5),rgba(2,2,4,0) 16%),linear-gradient(0deg,var(--noite) 3%,rgba(2,2,4,.66) 26%,rgba(2,2,4,0) 50%)}
 .topo nav [aria-current]{opacity:1;box-shadow:0 1px 0 currentColor}
 section.bloco{padding:var(--vao) var(--lado) 0}.bloco h2{font-size:clamp(33px,4.5vw,76px);max-width:12em}.bloco .cab p{max-width:25em}
@@ -102,7 +109,9 @@ section.bloco{padding:var(--vao) var(--lado) 0}.bloco h2{font-size:clamp(33px,4.
  .letras li{grid-template-columns:1fr}.estudos{grid-template-columns:repeat(3,1fr);gap:10px}.fim{padding-top:var(--vao)}
 }
 @media (prefers-reduced-motion:reduce){.crenca.anda i{opacity:1}}
-</style>
+@media (prefers-reduced-motion:reduce){.vira{height:100svh!important}}
+/* nesta página a logo do topo aparece desde a abertura */
+.topo .marca{opacity:1;transform:none;pointer-events:auto}</style>
 <noscript><style>.sobe,.sub{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -114,25 +123,22 @@ section.bloco{padding:var(--vao) var(--lado) 0}.bloco h2{font-size:clamp(33px,4.
 </header>
 <main>
   <section class="abertura">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/home/marca-m.webp"/><img src="img/home/marca-d.webp" alt="A palavra hera. em letras azuis laqueadas, com sites de clientes refletidos nelas e uma luz rosa atrás" fetchpriority="high"/></picture>
+<div class="filme penas"><video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div>
     <div class="pe">
-      <h1><span><i>Toda marca merece</i></span> <span><i>ocupar seu lugar.</i></span></h1>
-      <p class="sub"><span>hera. é o estúdio por trás de cada site e sistema que eu assino.</span></p>
+      <h1><span><i>Hera deu um olhar</i></span> <span><i>a cada pena.</i></span></h1>
+      <p class="sub"><span>Na mitologia grega, Hera é a rainha do Olimpo, e o pavão é a ave dela.</span> <span>O nome do meu estúdio vem daí.</span></p>
     </div>
   </section>
 
   <div class="folha">
-  <!-- fonte dos textos: a própria página da marca escrita por ela e publicada até dez/2026, encurtada -->
-  <section class="bloco" id="nome">
-    <div class="cab"><h2 class="sobe">hera, a planta que toma a parede.</h2><p class="sobe">É também o nome de uma deusa grega. Mas é a planta que explica o meu trabalho.</p></div>
-  </section>
-  <section class="serv nome">
-    <!-- .nome tira o espaço de cima: é continuação do título -->
-    <ul class="lados">
-      <li class="sobe"><h3>Cresce</h3><p>Sobe sem parar, folha por folha.</p></li>
-      <li class="sobe"><h3>Se firma</h3><p>Onde a hera encosta, ela fica. Eu penso assim cada letra e cada cor.</p></li>
-      <li class="sobe"><h3>Ocupa o lugar</h3><p>Quando você vê, a parede é dela. É isso que eu quero pro seu negócio.</p></li>
-    </ul>
+  <!-- fonte do mito: Ovídio, Metamorfoses, livro 1 (Juno é o nome romano de Hera). Hera rainha do Olimpo e o pavão como ave dela: theoi.com, consultado em 31/12/2026 -->
+  <section class="vira" id="nome" aria-label="A história do nome">
+    <div class="palco3">
+      <div class="olho" aria-hidden="true"><img src="img/home/pena.webp" alt=""/><i></i></div>
+      <p class="conta"><span>Argos tinha cem olhos.</span> <span>Hera colocou todos na cauda do pavão.</span></p>
+      <div class="palavra"><svg viewBox="0 0 1056 311" role="img" aria-label="hera."><use href="#lg"/></svg></div>
+      <div class="dito"><h2>O ponto da hera. é esse olhar.</h2><p>Eu chego perto da sua marca e cuido de cada detalhe, do começo ao fim.</p></div>
+    </div>
   </section>
 
   <section class="bloco crenca" id="crenca"><p>Eu acredito que todo negócio já tem valor. O meu trabalho é transformar esse valor numa marca clara e fácil de lembrar.</p></section>
@@ -145,48 +151,23 @@ section.bloco{padding:var(--vao) var(--lado) 0}.bloco h2{font-size:clamp(33px,4.
     </div>
   </section>
 
-  <section class="bloco" id="logo">
-    <h2 class="sobe">O logo pede respiro.</h2>
-    <div class="uso">
-      <div class="quadro sobe"><h3>Espaço em volta</h3><p>Uma faixa livre da largura de meia pétala, dos quatro lados.</p><div class="cena"><svg class="resp" viewBox="-60 -64 598 548" role="img" aria-label="O logo com a faixa livre em volta"><path class="med" fill-rule="evenodd" d="M-52-49H530V468H-52ZM10 11V408H468V11Z"/><path class="guia" d="M-52-49H530V468H-52ZM10 11H468V408H10Z"/><use href="#logo-l" width="480" height="420"/></svg></div></div>
-      <div class="quadro sobe"><h3>Tamanho mínimo</h3><p>32 px de altura na tela, 15 mm no impresso.</p><div class="cena"><div class="tams"><div><svg height="128" viewBox="0 0 480 420"><use href="#logo-l"/></svg>ideal</div><div><svg height="64" viewBox="0 0 480 420"><use href="#logo-l"/></svg>64 px</div><div><svg height="32" viewBox="0 0 480 420"><use href="#logo-l"/></svg>32 px</div></div></div></div>
-    </div>
-    <ul class="fundos">
-      <li class="sobe" style="background:#FAF1EB"><svg viewBox="0 0 480 420" role="img" aria-label="Logo sobre creme"><use href="#logo-l"/></svg></li>
-      <li class="sobe" style="background:#15131A"><svg viewBox="0 0 480 420" role="img" aria-label="Logo com borda branca sobre fundo escuro"><use href="#logo-b"/></svg></li>
-      <li class="sobe" style="background:#1227F1"><svg viewBox="0 0 480 420" role="img" aria-label="Logo com borda branca sobre azul"><use href="#logo-b"/></svg></li>
-      <li class="sobe pal" style="background:#FAF1EB;color:#1227F1"><svg viewBox="13 9 1056 311" fill="currentColor" role="img" aria-label="A palavra hera. em azul sobre creme"><use href="#lg"/></svg></li>
-      <li class="sobe pal" style="background:#F9BCD2;color:#1227F1"><svg viewBox="13 9 1056 311" fill="currentColor" role="img" aria-label="A palavra hera. em azul sobre rosa"><use href="#lg"/></svg></li>
-      <li class="sobe pal" style="background:#1227F1;color:#F9BCD2"><svg viewBox="13 9 1056 311" fill="currentColor" role="img" aria-label="A palavra hera. em rosa sobre azul"><use href="#lg"/></svg></li>
-    </ul>
-    <p class="regra sobe">Em fundo claro, o logo vai limpo. Em fundo escuro ou colorido, vai com a borda branca. A palavra também vive sozinha.</p>
-  </section>
-
   <section class="bloco" id="cores">
     <div class="cab"><h2 class="sobe">As cores.</h2><p class="sobe">As três maiores vêm do logo. As outras acompanham no site.</p></div>
     <div class="cores" id="paleta"><button type="button" class="cor g esc sobe" data-hex="#1227F1" style="background:#1227F1" aria-label="Azul cobalto, #1227F1. Copiar o código"><span class="cp" aria-hidden="true">Copiar</span><b>Azul cobalto</b><code>#1227F1</code><span>A cor da palavra. Confiança e estrutura.</span></button><button type="button" class="cor m sobe" data-hex="#F9BCD2" style="background:#F9BCD2" aria-label="Rosa flor, #F9BCD2. Copiar o código"><span class="cp" aria-hidden="true">Copiar</span><b>Rosa flor</b><code>#F9BCD2</code><span>A cor da flor. Afeto e cuidado.</span></button><button type="button" class="cor m fina sobe" data-hex="#FAF1EB" style="background:#FAF1EB" aria-label="Creme, #FAF1EB. Copiar o código"><span class="cp" aria-hidden="true">Copiar</span><b>Creme</b><code>#FAF1EB</code><span>O respiro em volta do logo.</span></button><button type="button" class="cor esc sobe" data-hex="#15131A" style="background:#15131A" aria-label="Tinta, #15131A. Copiar o código"><span class="cp" aria-hidden="true">Copiar</span><b>Tinta</b><code>#15131A</code><span>Os textos.</span></button><button type="button" class="cor sobe" data-hex="#F2609C" style="background:#F2609C" aria-label="Framboesa, #F2609C. Copiar o código"><span class="cp" aria-hidden="true">Copiar</span><b>Framboesa</b><code>#F2609C</code><span>A luz atrás do logo.</span></button><button type="button" class="cor fina sobe" data-hex="#F6F3EE" style="background:#F6F3EE" aria-label="Papel, #F6F3EE. Copiar o código"><span class="cp" aria-hidden="true">Copiar</span><b>Papel</b><code>#F6F3EE</code><span>O fundo do site.</span></button></div>
     <p id="aviso" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
   </section>
 
-  <section class="bloco" id="letras">
-    <div class="cab"><h2 class="sobe">As letras.</h2><p class="sobe">O logo tem letra própria, que aparece só nele. Estas duas cuidam do resto.</p></div>
-    <ul class="letras">
-      <li class="sobe"><b>Besley</b><p>Nos títulos. Tem serifa marcada, como a do logo.</p></li>
-      <li class="sobe"><b>Instrument Sans</b><p>Nos textos, botões e menus. Leitura fácil em qualquer tela.</p></li>
-    </ul>
-  </section>
-
   <section class="bloco" id="estudos">
     <!-- fonte: estudos do logo aplicado, não são produtos à venda -->
     <div class="cab"><h2 class="sobe">A marca fora da tela.</h2><p class="sobe">Estudos do logo em papelaria, roupa e embalagem.</p></div>
-    <ul class="estudos"><li class="sobe"><img src="img/marca/01_copo_branco_tampa_rosa.jpg" alt="Copo com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/02_camiseta_branca_costas.jpg" alt="Camiseta com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/03_agenda_rosa_caneta.jpg" alt="Agenda e caneta com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/16_ecobag_creme.jpg" alt="Ecobag com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/14_camiseta_azul_costas.jpg" alt="Camiseta azul com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/07_tag_rosa_hera.jpg" alt="Etiqueta com o logo da hera." loading="lazy" decoding="async"/></li></ul>
+    <ul class="estudos"><li class="sobe"><img src="img/marca/01_copo_branco_tampa_rosa.webp" alt="Copo com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/02_camiseta_branca_costas.webp" alt="Camiseta com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/03_agenda_rosa_caneta.webp" alt="Agenda e caneta com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/16_ecobag_creme.webp" alt="Ecobag com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/14_camiseta_azul_costas.webp" alt="Camiseta azul com o logo da hera." loading="lazy" decoding="async"/></li><li class="sobe"><img src="img/marca/07_tag_rosa_hera.webp" alt="Etiqueta com o logo da hera." loading="lazy" decoding="async"/></li></ul>
   </section>
 
   <section class="fecho"><h2 class="sobe">Vamos conversar sobre a sua marca?</h2><p class="sobe"><a class="bt" href="index.html#contato">Fale comigo</a><a class="mais" href="index.html#projetos">Ver os projetos</a></p></section>
   </div>
 </main>
 <footer>
-  <div class="fim"><svg viewBox="13 9 1056 311" role="img" aria-label="hera."><use href="#lg"/></svg></div>
+  <div class="fim"><svg viewBox="0 0 1056 311" role="img" aria-label="hera."><use href="#lg"/></svg></div>
   <div class="rod"><span>© 2026 hera. por Paloma Vazquez</span><nav aria-label="Rodapé"><a href="index.html#projetos">Projetos</a><a href="index.html#servicos">Serviços</a><a href="index.html#como">Como funciona</a><a href="marca.html" aria-current="page">A marca</a><a href="https://motions-six.vercel.app" target="_blank" rel="noopener">Biblioteca de efeitos</a></nav></div>
 </footer>
 
@@ -194,18 +175,33 @@ section.bloco{padding:var(--vao) var(--lado) 0}.bloco h2{font-size:clamp(33px,4.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
   // menu: some ao descer, volta ao subir, escurece sobre a folha clara
-  const topo = $('#topo'), folha = $('.folha'), foto = $('.abertura picture'), crenca = $('.crenca'); let ultimo = 0, marcado = false;
+  const topo = $('#topo'), folha = $('.folha'), foto = $('.abertura .filme'), crenca = $('.crenca'); let ultimo = 0, marcado = false;
   // a frase do meio acende palavra por palavra conforme a pessoa rola
   let palavras = [];
   if (!calmo) { const p = $('p', crenca); p.innerHTML = p.textContent.split(' ').map(w => `<i>${w}</i>`).join(' '); palavras = $$('i', p); crenca.classList.add('anda'); }
+  // abertura: o leque abre uma vez e depois segue respirando, sem emenda (o trecho de 4 a 10 s se repete)
+  const vd = $('.penas video'), pe = matchMedia('(max-aspect-ratio:1/1)'); const poe = () => { const k = pe.matches ? 'm' : 'd'; vd.poster = `img/home/penas-${k}.webp`; if (!calmo) { vd.src = `img/home/penas-${k}.mp4`; vd.play().catch(() => {}); } };
+  vd.muted = true; poe(); pe.addEventListener('change', poe); vd.addEventListener('ended', () => { vd.currentTime = 4; vd.play().catch(() => {}); }); ['touchend', 'click'].forEach(n => addEventListener(n, () => vd.paused && !calmo && vd.play().catch(() => {}), { passive: true }));
+  // a pena de perto encolhe conforme a pessoa rola, até virar o ponto da palavra
+  const vira = $('.vira'), olho = $('.olho'), cor = $('.olho i'), conta = $('.conta'), pal = $('.palavra'), sv = $('.palavra svg'), dito = $('.dito'), lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mac = x => x * x * (3 - 2 * x); let S = 0;
+  const PONTO = window.PONTO = { x: 1041.65, y: 290.25, d: 54.5 };
+  const med = () => { S = Math.hypot(innerWidth, innerHeight) * 1.12; olho.style.width = olho.style.height = S + 'px'; };
+  const passo = () => {
+    const r = vira.getBoundingClientRect(), w = innerWidth, h = innerHeight; if (r.bottom < -h * .2 || r.top > h) return;
+    const p = calmo ? 1 : lim(-r.top / (r.height - h)), k = mac(lim((p - .2) / .5)), b = sv.getBoundingClientRect(), t = vira.firstElementChild.getBoundingClientRect(), e = b.width / 1056;
+    const dx = b.left - t.left + (PONTO.x - 13) * e, dy = b.top - t.top + (PONTO.y - 9) * e, s1 = PONTO.d * e / S, s = Math.exp(Math.log(s1) * k), m = (1 - s) / (1 - s1), cx = w / 2 + (dx - w / 2) * m, cy = h / 2 + (dy - h / 2) * m;
+    olho.style.transform = `translate3d(${cx - S * s / 2}px,${cy - S * s / 2}px,0) scale(${s})`; cor.style.opacity = lim((k - .86) / .12);
+    conta.style.opacity = 1 - lim((p - .16) / .12); pal.style.opacity = lim((k - .42) / .4); const q = lim((p - .68) / .14); dito.style.opacity = q; dito.style.transform = `translateY(${(1 - q) * 26}px)`;
+  };
   const quadro = () => {
     marcado = false; const y = scrollY, h = innerHeight;
     if (Math.abs(y - ultimo) > 6) { topo.classList.toggle('some', y > ultimo && y > h * .5); ultimo = y; }
     topo.classList.toggle('desceu', y > h * .55); topo.classList.toggle('claro', folha.getBoundingClientRect().top < 46);
     if (!calmo && y < h) foto.style.transform = `translateY(${y * .22}px)`;
+    passo();
     if (palavras.length) { const r = crenca.lastElementChild.getBoundingClientRect(), k = (h * .86 - r.top) / (h * .42 + r.height); palavras.forEach((e, i) => e.classList.toggle('lida', k > i / palavras.length)); }
   };
-  addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } }, { passive: true }); addEventListener('resize', quadro); quadro();
+  addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } }, { passive: true }); addEventListener('resize', () => { med(); quadro(); }); addEventListener('load', () => { med(); quadro(); }); med(); quadro();
   addEventListener('pointermove', e => { const b = e.target.closest?.('.bt'); if (b) { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', e.clientX - r.left + 'px'); b.style.setProperty('--my', e.clientY - r.top + 'px'); } }, { passive: true });
 
   // pétala e pilar andam juntos
